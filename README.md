@@ -32,6 +32,8 @@ I build AI products and developer tools. My current public project is [CodeTalk]
 ### Building, one day at a time.
 
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-blue-dark-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="profile-3d-contrib/profile-blue-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-blue-dark.svg">
   <img src="profile-3d-contrib/profile-blue-light.svg" alt="HUKAIR's real GitHub contributions over the past year, shown as a blue 3D calendar." width="850">
 </picture>

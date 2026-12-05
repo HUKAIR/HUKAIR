@@ -9,3 +9,13 @@
 - Correction: changed the comment to `v0.9.3` and checked it against the upstream tags API.
 - Prevention: record version labels only from the verified tag mapping, or leave the label out.
 - Status: resolved; corrected before the initial commit.
+
+## PROFILE-ERR.002 · Animation check used the wrong SVG mechanism
+
+- Date/type: 2026-12-06 · unsupported implementation assumption and execution error.
+- Evidence: [first workflow run](https://github.com/HUKAIR/HUKAIR/actions/runs/47548179718) generated the SVGs successfully, then failed because the checker expected `@keyframes`. Upstream `src/create-3d-contrib.ts` uses SMIL `animateTransform` and `animate` elements.
+- Impact: the first run published no chart; the proposed CSS reduced-motion override would not stop SMIL.
+- Cause: the checker and accessibility override were written before inspecting the actual animation implementation.
+- Correction: check the SVG animation elements; generate separate static variants and select them with the README's reduced-motion media queries.
+- Prevention: bind animation checks and accessibility behavior to the actual rendered format, then run the real producer before claiming completion.
+- Status: correction implemented; resolution requires a successful replacement workflow run.

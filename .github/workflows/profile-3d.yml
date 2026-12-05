@@ -23,7 +23,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: .github/profile-3d.json
-      - name: Check generated images and support reduced motion
+      - name: Validate animated and static images
         run: python3 .github/scripts/check_svg.py
       - name: Record anonymous contribution totals
         env:
@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add profile-3d-contrib/profile-blue-light.svg profile-3d-contrib/profile-blue-dark.svg
+          git add profile-3d-contrib/profile-blue-*.svg
           if ! git diff --cached --quiet; then
             git commit -m 'Update blue contribution calendar' -m 'Vibe-Decision: Refresh the calendar from GitHub-visible activity; retain the last successful images if generation fails.'
             git push
