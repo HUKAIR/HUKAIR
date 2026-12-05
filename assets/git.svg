@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="82" viewBox="0 0 96 82" role="img" aria-label="Git">
+ <title>Git</title>
+ <style>
+ svg{color:#2563eb}text{font-family:Arial,sans-serif;fill:currentColor}.label{fill:#475569;font-size:13px}.glyph{animation:float 4s ease-in-out 0.66s infinite}
+ @keyframes float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}
+ @media(prefers-color-scheme:dark){svg{color:#93c5fd}.label{fill:#cbd5e1}}
+ @media(prefers-reduced-motion:reduce){.glyph{animation:none}}
+ </style>
+ <g class="glyph"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M39 16v26m18-26v9c0 9-18 3-18 13"/><circle cx="39" cy="13" r="4"/><circle cx="57" cy="13" r="4"/><circle cx="39" cy="44" r="4"/></g></g>
+ <text class="label" x="48" y="72" text-anchor="middle">Git</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="82" viewBox="0 0 96 82" role="img" aria-label="TypeScript">
+ <title>TypeScript</title>
+ <style>
+ svg{color:#2563eb}text{font-family:Arial,sans-serif;fill:currentColor}.label{fill:#475569;font-size:13px}.glyph{animation:float 4s ease-in-out 0.22s infinite}
+ @keyframes float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}
+ @media(prefers-color-scheme:dark){svg{color:#93c5fd}.label{fill:#cbd5e1}}
+ @media(prefers-reduced-motion:reduce){.glyph{animation:none}}
+ </style>
+ <g class="glyph"><rect x="30" y="9" width="36" height="36" rx="7" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="48" y="33" text-anchor="middle" font-size="17" font-weight="700">TS</text></g>
+ <text class="label" x="48" y="72" text-anchor="middle">TypeScript</text>
+</svg>

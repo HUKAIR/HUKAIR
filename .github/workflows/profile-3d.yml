@@ -1,0 +1,51 @@
+name: Update blue contribution calendar
+
+on:
+  schedule:
+    - cron: '17 19 * * *' # 03:17 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-calendar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: .github/profile-3d.json
+      - name: Check generated images and support reduced motion
+        run: python3 .github/scripts/check_svg.py
+      - name: Record anonymous contribution totals
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: |
+          gh api graphql -f login="$PROFILE_OWNER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  hasAnyRestrictedContributions
+                  restrictedContributionsCount
+                  contributionCalendar { totalContributions }
+                }
+              }
+            }' --jq '.data.user.contributionsCollection' >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit successful output
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add profile-3d-contrib/profile-blue-light.svg profile-3d-contrib/profile-blue-dark.svg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update blue contribution calendar' -m 'Vibe-Decision: Refresh the calendar from GitHub-visible activity; retain the last successful images if generation fails.'
+            git push
+          fi
