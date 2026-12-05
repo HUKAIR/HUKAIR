@@ -18,4 +18,4 @@
 - Cause: the checker and accessibility override were written before inspecting the actual animation implementation.
 - Correction: check the SVG animation elements; generate separate static variants and select them with the README's reduced-motion media queries.
 - Prevention: bind animation checks and accessibility behavior to the actual rendered format, then run the real producer before claiming completion.
-- Status: correction implemented; resolution requires a successful replacement workflow run.
+- Status: resolved. [Replacement run](https://github.com/HUKAIR/HUKAIR/actions/runs/47548392154) passed in GitHub Actions and published all four variants. Local readback confirmed 436 SMIL elements in each animated SVG and zero in each static SVG.
